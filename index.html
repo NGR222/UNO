@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNO</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="popup" class="popup">
+      <div class="popup__content">
+        <span id="close-popup" class="popup__close">&times;</span>
+        <p></p>
+        <p>ИНН:</p>
+        <p>erid:</p>
+      </div>
+    </div>
+
+    <a href="" target="_blank">
+      <article class="banner">
+        <button id="open-popup" class="popup-button">Реклама</button>
+        <img class="logo" src="logo.svg" alt="logo" />
+        <h1 class="title">UNO.<br />ЖИВОЙ<br />КВАРТАЛ</h1>
+        <img class="button" src="button.png" alt="button" />
+        <p class="link">uno-park.ru</p>
+        <div class="disc-block">
+          Застройщик: ООО СЗ «ЕДИНСТВО», проектная декларация и иная
+          документация размещены на сайте наш.дом.рф
+        </div>
+      </article>
+    </a>
+
+    <script>
+      const popup = document.getElementById("popup");
+      const openPopupButton = document.getElementById("open-popup");
+      const closePopupButton = document.getElementById("close-popup");
+
+      openPopupButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        event.preventDefault();
+        popup.style.display = "flex";
+      });
+
+      closePopupButton.addEventListener("click", () => {
+        popup.style.display = "none";
+      });
+
+      popup.addEventListener("click", (event) => {
+        if (event.target === popup) {
+          popup.style.display = "none";
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const banner = document.getElementById("animatedBanner");
+        const bgImage = new Image();
+
+        bgImage.src = "back.png";
+
+        bgImage.onload = function () {
+          banner.classList.add("loaded");
+        };
+
+        // Фолбэк на случай проблем с загрузкой
+        bgImage.onerror = function () {
+          banner.classList.add("loaded");
+          console.warn("Фоновое изображение не загрузилось");
+        };
+
+        // Таймаут для гарантии
+        setTimeout(() => {
+          banner.classList.add("loaded");
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>

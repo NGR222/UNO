@@ -1,0 +1,238 @@
+@font-face {
+  font-family: 'Gotham Pro Regular';
+  src: url('gothampro.woff2') format('woff2'),
+      url('gothampro.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham Pro Medium';
+  src: url('gothampro_medium.woff2') format('woff2'),
+      url('gothampro_medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  color: currentColor;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+img {
+  padding: 0;
+  margin: 0;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  font-family: Arial, sans-serif;
+}
+
+.popup__content {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.popup__close {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.popup-button {
+  font-family: Arial, sans-serif;
+  font-weight: 500;
+  font-size: 10px;
+  background-color: transparent;
+  padding: 0 2px;
+  color: rgba(255, 255, 255, 0.524);
+  border: 1px solid rgba(255, 255, 255, 0.461);
+  border-radius: 5px;
+  cursor: pointer;
+  position: absolute;
+  z-index: 5;
+  right: 5px;
+  top: 5px;
+  transition: 0.3s;
+}
+
+.popup-button:hover {
+  background-color: white;
+  color: black;
+}
+
+
+.banner {
+  position: relative;
+  max-inline-size: 280px; 
+  block-size: clamp(49.125rem, 42.047rem + 94.375vw, 58.563rem); 
+  background-image: url(back.png);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.logo {
+  margin-top: 64px;
+  animation: slideDown 1s ease-out 0.3s both;
+  width: clamp(6rem, 4.18rem + 26.471vw, 8.813rem);
+}
+
+.title {
+  font-family: 'Gotham Pro Medium', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.313rem, 0.504rem + 11.765vw, 2.563rem);
+  line-height: 38px;
+  color: #1A153F;
+  text-align: left;
+  margin-top: 31px;
+  animation: slideLeft 1s ease-out 0.6s both;
+}
+
+.button {
+  margin-top: 48px;
+  animation: pulse 2s ease-in-out 1.5s infinite;
+  width: clamp(6.563rem, 2.074rem + 65.294vw, 13.5rem);
+}
+
+.link {
+  font-family: 'Gotham Pro Medium', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(0.938rem, 0.574rem + 5.294vw, 1.5rem);
+  line-height: 23px;
+  color: #FFFFFF;
+  margin-top: clamp(19.5rem, 16.386rem + 45.294vw, 24.313rem);
+  animation: fadeInUp 1s ease-out 1s both;
+}
+
+.disc-block {
+  font-family: 'Gotham Pro Regular', sans-serif;
+  color: white;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(0.438rem, 0.195rem + 3.529vw, 0.813rem);
+  line-height: clamp(0.563rem, 0.441rem + 1.765vw, 0.75rem);
+  text-align: left;
+  width: clamp(6.875rem, 0rem + 100vw, 17.5rem);
+  height: 79px;
+  background-color: #1A153F;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding-left: clamp(0.563rem, 0.279rem + 4.118vw, 1rem);
+  padding-top: 11px;
+  animation: slideUp 1s ease-out 1.2s both;
+}
+
+@media (max-width: 109px) {
+  .banner {
+    display: none;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideLeft {
+  from { transform: translateX(30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+} 
